@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DauList 🎧
 
-## Getting Started
+**DauList** adalah platform komunitas modern berbasis Next.js (App Router) untuk berbagi, menemukan, dan menyimpan playlist Spotify dengan pengalaman interaktif yang imersif, responsif, dan siap di-deploy ke **Vercel**.
 
-First, run the development server:
+## Fitur Utama
+
+- **Guest Mode & Auth Terproteksi**: Pengunjung langsung bisa menjelajah, mencari, mengganti tema, dan mendengarkan preview. Aksi **Upload Playlist** dan **Simpan Favorit** menampilkan modal autentikasi elegan dan melanjutkan aksi secara otomatis setelah login.
+- **Greeting Dinamis Real-Time**: Sapaan otomatis sesuai jam lokal pengguna (Pagi, Siang, Sore, Malam).
+- **Global Search Real-Time & Filter Genre**: Pencarian instan berdasarkan judul playlist, genre, creator, vibe tags, maupun judul lagu di dalam playlist.
+- **Smart Shuffle Vibe (70/30 Adaptive)**: Dimulai 100% acak murni, lalu mempelajari interaksi (`vibe_weights`) menjadi **70% selaras vibe pengguna + 30% eksplorasi baru**, lengkap dengan indikator kecocokan (`% Cocok dengan Vibe-mu`).
+- **Tampilan Detail Ala Spotify**: Poster cover besar dengan *dynamic ambient glow*, cerita kurator, tabel urutan lagu terstruktur, preview audio, dan Spotify embed player.
+- **10 Palet Warna Sinematik + Custom Theme Builder**: Dilengkapi Auto-Contrast Checker WCAG dan sinkronisasi ke `localStorage` & database user.
+- **Form Upload Interaktif + Live Card Preview**: Tarik otomatis judul, cover, dan tracklist dari link Spotify (`POST /api/spotify/metadata`) atau unggah poster kustom.
+
+## Tech Stack
+
+- **Framework**: Next.js (App Router) + React + TypeScript
+- **Styling & Animasi**: Tailwind CSS + Lucide Icons + Framer Motion
+- **Database & ORM**: PostgreSQL (Vercel Postgres / Supabase / Neon) + Prisma ORM (`users`, `playlists`, `favorites`)
+- **Autentikasi**: NextAuth.js (Email/Password + Google & Spotify OAuth)
+
+## Menjalankan Secara Lokal
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Jika `DATABASE_URL` sudah diisi dengan PostgreSQL:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx prisma db push
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> Catatan: Tanpa `DATABASE_URL`, DauList otomatis memakai store lokal (`.daulist-local-db.json`) agar tetap bisa diuji langsung di lokal. Untuk produksi di Vercel, wajib isi `DATABASE_URL`, `DIRECT_URL`, dan `NEXTAUTH_SECRET`.
 
-## Learn More
+## Push ke GitHub & Deploy ke Vercel
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push repository ini ke branch `main` di GitHub.
+2. Import repository di [Vercel](https://vercel.com/new).
+3. Tambahkan Environment Variables sesuai `.env.example` (minimal `DATABASE_URL`, `DIRECT_URL`, `NEXTAUTH_SECRET`, dan `NEXTAUTH_URL`).
+4. Deploy!

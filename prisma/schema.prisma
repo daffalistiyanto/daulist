@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id               String     @id @default(cuid())
+  email            String     @unique
+  username         String
+  password_hash    String?
+  avatar_url       String?
+  theme_preference Json?
+  vibe_weights     Json?
+  created_at       DateTime   @default(now())
+
+  playlists        Playlist[]
+  favorites        Favorite[]
+
+  @@map("users")
+}
+
+model Playlist {
+  id              String     @id @default(cuid())
+  user_id         String
+  spotify_url     String
+  title           String
+  description     String     @db.Text
+  cover_image_url String
+  genre           String
+  vibe_tags       String[]
+  tracks          Json
+  likes_count     Int        @default(0)
+  created_at      DateTime   @default(now())
+
+  user            User       @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  favorites       Favorite[]
+
+  @@index([genre])
+  @@index([created_at])
+  @@map("playlists")
+}
+
+model Favorite {
+  id          String   @id @default(cuid())
+  user_id     String
+  playlist_id String
+  created_at  DateTime @default(now())
+
+  user        User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  playlist    Playlist @relation(fields: [playlist_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, playlist_id])
+  @@index([user_id])
+  @@index([playlist_id])
+  @@map("favorites")
+}
